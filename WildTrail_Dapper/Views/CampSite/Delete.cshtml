@@ -1,0 +1,106 @@
+﻿@model WildTrail_Dapper.Models.Entities.CampSite
+@{
+    ViewData["Title"] = "Kamp Alanı Sil";
+}
+
+<style>
+    .delete-card {
+        background: #1a1f2e;
+        border: 1px solid #2d3348;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 500px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .delete-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+    }
+
+    .delete-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #f87171;
+        margin-bottom: 8px;
+    }
+
+    .delete-desc {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-bottom: 24px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #1e2538;
+        font-size: 14px;
+    }
+
+    .info-label {
+        color: #64748b;
+    }
+
+    .info-value {
+        color: #e2e8f0;
+        font-weight: 500;
+    }
+
+    .wt-btn-danger {
+        background: #ef4444;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .wt-btn-danger:hover {
+            background: #dc2626;
+        }
+
+    .wt-btn-secondary {
+        background: #1e2538;
+        color: #94a3b8;
+        border: 1px solid #2d3348;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="delete-card">
+    <div class="delete-icon">🗑️</div>
+    <div class="delete-title">Kamp Alanını Sil</div>
+    <div class="delete-desc">Bu işlem geri alınamaz. Emin misiniz?</div>
+    <div style="text-align:left;margin-bottom:24px;">
+        <div class="info-row">
+            <span class="info-label">ID</span>
+            <span class="info-value">@Model.Id</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Alan Adı</span>
+            <span class="info-value">@Model.Name</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Kapasite</span>
+            <span class="info-value">@Model.Capacity kişi</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Gecelik Fiyat</span>
+            <span class="info-value" style="color:#34d399">₺@Model.PricePerNight.ToString("N0")</span>
+        </div>
+    </div>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <div class="d-flex gap-3 justify-content-center">
+            <button type="submit" class="wt-btn-danger">🗑️ Evet, Sil</button>
+            <a asp-action="Index" class="wt-btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>

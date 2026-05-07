@@ -1,0 +1,106 @@
+﻿@model WildTrail_Dapper.Models.Entities.CampSite
+@{
+    ViewData["Title"] = "Kamp Alanı Düzenle";
+}
+
+<style>
+    .form-card {
+        background: #1a1f2e;
+        border: 1px solid #1e2538;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-label {
+        font-size: 12px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .wt-input {
+        background: #0f1117 !important;
+        border: 1px solid #2d3348 !important;
+        color: #e2e8f0 !important;
+        border-radius: 8px;
+        padding: 10px 14px;
+        width: 100%;
+        font-size: 14px;
+    }
+
+        .wt-input:focus {
+            border-color: #818cf8 !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(129,140,248,0.15) !important;
+        }
+
+    .form-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 24px;
+    }
+
+    .wt-btn {
+        background: #818cf8;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .wt-btn:hover {
+            background: #6366f1;
+        }
+
+    .wt-btn-secondary {
+        background: #1e2538;
+        color: #94a3b8;
+        border: 1px solid #2d3348;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="form-card">
+    <div class="form-title">✏️ Kamp Alanı Düzenle — #@Model.Id</div>
+    <form method="post" asp-action="Edit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label">Alan Adı</label>
+                <input type="text" name="Name" class="wt-input" value="@Model.Name" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Bölge ID</label>
+                <input type="number" name="RegionId" class="wt-input" value="@Model.RegionId" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Kapasite</label>
+                <input type="number" name="Capacity" class="wt-input" value="@Model.Capacity" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Gecelik Fiyat (₺)</label>
+                <input type="number" step="0.01" name="PricePerNight" class="wt-input"
+                       value="@Model.PricePerNight" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Olanaklar</label>
+                <input type="text" name="Facilities" class="wt-input" value="@Model.Facilities" />
+            </div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="wt-btn">💾 Güncelle</button>
+            <a asp-action="Index" class="wt-btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>

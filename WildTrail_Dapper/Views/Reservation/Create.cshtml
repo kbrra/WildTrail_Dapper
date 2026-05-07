@@ -1,0 +1,135 @@
+﻿@model WildTrail_Dapper.Models.ViewModels.ReservationCreateViewModel
+@{
+    ViewData["Title"] = "Yeni Rezervasyon";
+}
+
+<style>
+    .form-card {
+        background: #1a1f2e;
+        border: 1px solid #1e2538;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .form-label {
+        font-size: 12px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .wt-input {
+        background: #0f1117 !important;
+        border: 1px solid #2d3348 !important;
+        color: #e2e8f0 !important;
+        border-radius: 8px;
+        padding: 10px 14px;
+        width: 100%;
+        font-size: 14px;
+    }
+
+        .wt-input:focus {
+            border-color: #818cf8 !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(129,140,248,0.15) !important;
+        }
+
+        .wt-input option {
+            background: #1a1f2e;
+        }
+
+    .form-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 24px;
+    }
+
+    .wt-btn {
+        background: #818cf8;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .wt-btn:hover {
+            background: #6366f1;
+        }
+
+    .wt-btn-secondary {
+        background: #1e2538;
+        color: #94a3b8;
+        border: 1px solid #2d3348;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="form-card">
+    <div class="form-title">➕ Yeni Rezervasyon</div>
+    <form method="post" asp-action="Create">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Müşteri</label>
+                <select name="CustomerId" class="wt-input">
+                    @foreach (var c in Model.Customers)
+                    {
+                        <option value="@c.Value">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Kamp Alanı</label>
+                <select name="CampSiteId" class="wt-input">
+                    @foreach (var c in Model.CampSites)
+                    {
+                        <option value="@c.Value">@c.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Rehber</label>
+                <select name="GuideId" class="wt-input">
+                    @foreach (var g in Model.Guides)
+                    {
+                        <option value="@g.Value">@g.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Durum</label>
+                <select name="Status" class="wt-input">
+                    @foreach (var s in Model.StatusList)
+                    {
+                        <option value="@s">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Başlangıç Tarihi</label>
+                <input type="date" name="StartDate" class="wt-input" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Bitiş Tarihi</label>
+                <input type="date" name="EndDate" class="wt-input" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Toplam Fiyat</label>
+                <input type="number" step="0.01" name="TotalPrice" class="wt-input" placeholder="0.00" />
+            </div>
+        </div>
+        <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="wt-btn">💾 Kaydet</button>
+            <a asp-action="Index" class="wt-btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>

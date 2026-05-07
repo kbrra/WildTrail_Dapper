@@ -1,0 +1,16 @@
+﻿# Connection string gizle
+appsettings.json
+appsettings.Development.json
+
+# Build çıktıları
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# CSV dosyaları
+*.csv

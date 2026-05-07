@@ -1,0 +1,315 @@
+﻿@model WildTrail_Dapper.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #0f1117;
+        color: #e2e8f0;
+    }
+
+    .stat-card {
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1px solid rgba(255,255,255,0.07);
+        background: linear-gradient(135deg, #1e2130, #252a3a);
+        box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        transition: transform 0.2s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0;
+    }
+
+    .stat-label {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 4px;
+    }
+
+    .stat-value {
+        font-size: 26px;
+        font-weight: 700;
+        color: #f1f5f9;
+    }
+
+    .chart-card {
+        background: #1a1f2e;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.07);
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .chart-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-dark-custom {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table-dark-custom th {
+            background: #0f1117;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 10px 14px;
+            border-bottom: 1px solid #2d3348;
+        }
+
+        .table-dark-custom td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #1e2538;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .table-dark-custom tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-dark-custom tr:hover td {
+            background: #1e2538;
+        }
+
+    .badge-status {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .page-header {
+        padding: 32px 0 24px;
+        border-bottom: 1px solid #1e2538;
+        margin-bottom: 28px;
+    }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+</style>
+
+<div class="container-fluid px-4">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h1>🏕️ WildTrail Yönetim Paneli</h1>
+        <p>Genel bakış ve istatistikler</p>
+    </div>
+
+    <!-- Stat Kartlar -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#818cf8;">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Toplam Rezervasyon</div>
+                    <div class="stat-value">@Model.TotalReservations.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(16,185,129,0.15);color:#34d399;">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Toplam Gelir</div>
+                    <div class="stat-value">₺@Model.TotalRevenue.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(245,158,11,0.15);color:#fbbf24;">
+                    <i class="bi bi-people"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Toplam Müşteri</div>
+                    <div class="stat-value">@Model.TotalCustomers.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#f87171;">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <div>
+                    <div class="stat-label">Kamp Alanı</div>
+                    <div class="stat-value">@Model.TotalCampSites.ToString("N0")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grafikler -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-4">
+            <div class="chart-card h-100">
+                <div class="chart-title">📊 Rezervasyon Durumları</div>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+        <div class="col-xl-8">
+            <div class="chart-card h-100">
+                <div class="chart-title">📈 Aylık Gelir (Son 12 Ay)</div>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-6">
+            <div class="chart-card">
+                <div class="chart-title">🏆 En Çok Rezervasyon Alan Kamp Alanları</div>
+                <canvas id="campChart"></canvas>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="chart-card">
+                <div class="chart-title">📋 Durum Özeti</div>
+                <table class="table-dark-custom">
+                    <thead>
+                        <tr>
+                            <th>Durum</th>
+                            <th style="text-align:right">Adet</th>
+                            <th style="text-align:right">Oran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ReservationsByStatus)
+                        {
+                            var oran = Model.TotalReservations > 0
+                            ? (item.Count * 100.0 / Model.TotalReservations) : 0;
+                            var color = item.Status switch
+                            {
+                                "Onaylandı" => "#34d399",
+                                "Tamamlandı" => "#818cf8",
+                                "Beklemede" => "#fbbf24",
+                                "İptal" => "#f87171",
+                                _ => "#94a3b8"
+                            };
+                            <tr>
+                                <td>
+                                    <span class="badge-status"
+                                          style="background:@(color)22;color:@color">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td style="text-align:right">@item.Count.ToString("N0")</td>
+                                <td style="text-align:right">@oran.ToString("F1")%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div style="height:40px"></div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.borderColor = '#1e2538';
+
+        // Durum Grafiği
+        new Chart(document.getElementById('statusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: [@Html.Raw(string.Join(",", Model.ReservationsByStatus.Select(x => $"'{x.Status}'")))],
+                datasets: [{
+                    data: [@string.Join(",", Model.ReservationsByStatus.Select(x => x.Count))],
+                    backgroundColor: ['#fbbf24','#f87171','#818cf8','#34d399'],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                plugins: { legend: { position: 'bottom', labels: { padding: 16 } } },
+                cutout: '65%'
+            }
+        });
+
+        // Aylık Gelir
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'bar',
+            data: {
+                labels: [@Html.Raw(string.Join(",", Model.MonthlyRevenue.Select(x => $"'{x.Month}'")))],
+                datasets: [{
+                    label: 'Gelir (₺)',
+                    data: [@string.Join(",", Model.MonthlyRevenue.Select(x => x.Revenue))],
+                    backgroundColor: 'rgba(99,102,241,0.7)',
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#1e2538' } },
+                    x: { grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Top Kamp Alanları
+        new Chart(document.getElementById('campChart'), {
+            type: 'bar',
+            data: {
+                labels: [@Html.Raw(string.Join(",", Model.TopCampSites.Select(x => $"'{x.CampSite}'")))],
+                datasets: [{
+                    label: 'Rezervasyon',
+                    data: [@string.Join(",", Model.TopCampSites.Select(x => x.Count))],
+                    backgroundColor: 'rgba(52,211,153,0.7)',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: {
+                    x: { beginAtZero: true, grid: { color: '#1e2538' } },
+                    y: { grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+}

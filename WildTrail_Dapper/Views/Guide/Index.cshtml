@@ -1,0 +1,142 @@
+﻿@model IEnumerable<WildTrail_Dapper.Models.Entities.Guide>
+@{
+    ViewData["Title"] = "Rehberler";
+}
+
+<style>
+    .table-card {
+        background: #13161f;
+        border: 1px solid #1e2538;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .table-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #1e2538;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .table-header-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #e2e8f0;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+        .data-table th {
+            background: #0f1117;
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #1e2538;
+        }
+
+        .data-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #1a1f2e;
+            color: #cbd5e1;
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover td {
+            background: #1a1f2e;
+        }
+
+    .wt-btn {
+        background: #818cf8;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .wt-btn:hover {
+            background: #6366f1;
+            color: #fff;
+        }
+
+    .total-badge {
+        background: rgba(129,140,248,0.1);
+        color: #818cf8;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .exp-badge {
+        background: rgba(52,211,153,0.12);
+        color: #34d399;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="table-card">
+    <div class="table-header">
+        <span class="table-header-title">Rehberler</span>
+        <div class="d-flex align-items-center gap-3">
+            <span class="total-badge">@Model.Count() rehber</span>
+            <a asp-action="Create" class="wt-btn">
+                <i class="bi bi-plus-lg"></i> Yeni Rehber
+            </a>
+        </div>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Ad Soyad</th>
+                <th>Bölge</th>
+                <th>Deneyim</th>
+                <th>Sertifika No</th>
+                <th>Telefon</th>
+                <th style="text-align:center">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr>
+                    <td style="color:#475569">@g.Id</td>
+                    <td style="color:#e2e8f0;font-weight:500">@g.FullName</td>
+                    <td>@g.RegionName</td>
+                    <td>
+                        <span class="exp-badge">@g.ExperienceYears yıl</span>
+                    </td>
+                    <td style="font-family:monospace;color:#818cf8">@g.CertificateNo</td>
+                    <td>@g.Phone</td>
+                    <td style="text-align:center">
+                        <a asp-action="Edit" asp-route-id="@g.Id"
+                           style="color:#818cf8;margin-right:10px;text-decoration:none;">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@g.Id"
+                           style="color:#f87171;text-decoration:none;">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

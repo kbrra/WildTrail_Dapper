@@ -1,0 +1,346 @@
+﻿@model WildTrail_Dapper.Models.ViewModels.ReservationListViewModel
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+
+<style>
+    .filter-card {
+        background: #1a1f2e;
+        border: 1px solid #1e2538;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .wt-input {
+        background: #0f1117 !important;
+        border: 1px solid #2d3348 !important;
+        color: #e2e8f0 !important;
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+        .wt-input:focus {
+            border-color: #818cf8 !important;
+            box-shadow: 0 0 0 3px rgba(129,140,248,0.15) !important;
+            outline: none;
+        }
+
+        .wt-input option {
+            background: #1a1f2e;
+        }
+
+    .wt-btn {
+        background: #818cf8;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .wt-btn:hover {
+            background: #6366f1;
+        }
+
+    .wt-btn-outline {
+        background: transparent;
+        color: #94a3b8;
+        border: 1px solid #2d3348;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+        .wt-btn-outline:hover {
+            border-color: #818cf8;
+            color: #818cf8;
+        }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+        .data-table th {
+            background: #0f1117;
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #1e2538;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #1a1f2e;
+            color: #cbd5e1;
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover td {
+            background: #1a1f2e;
+        }
+
+    .status-badge {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .page-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #1a1f2e;
+        border: 1px solid #2d3348;
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.2s;
+    }
+
+        .page-btn:hover {
+            border-color: #818cf8;
+            color: #818cf8;
+        }
+
+        .page-btn.active {
+            background: #818cf8;
+            border-color: #818cf8;
+            color: #fff;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+    .table-card {
+        background: #13161f;
+        border: 1px solid #1e2538;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .table-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #1e2538;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .table-header-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #e2e8f0;
+    }
+
+    .total-badge {
+        background: rgba(129,140,248,0.1);
+        color: #818cf8;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+</style>
+
+<!-- Filtreler -->
+<div class="filter-card">
+    <form method="get" asp-action="Index">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" style="font-size:12px;color:#64748b;">MÜŞTERİ ADI</label>
+                <input type="text" name="customerName" value="@Model.CustomerName"
+                       class="form-control wt-input" placeholder="Müşteri ara..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" style="font-size:12px;color:#64748b;">DURUM</label>
+                <select name="status" class="form-select wt-input">
+                    <option value="">Tümü</option>
+                    @foreach (var s in Model.StatusList)
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" style="font-size:12px;color:#64748b;">KAMP ALANI</label>
+                <input type="text" name="campSiteName" value="@Model.CampSiteName"
+                       class="form-control wt-input" placeholder="Kamp alanı ara..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" style="font-size:12px;color:#64748b;">BAŞLANGIÇ</label>
+                <input type="date" name="startDate"
+                       value="@Model.StartDate?.ToString("yyyy-MM-dd")"
+                       class="form-control wt-input" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" style="font-size:12px;color:#64748b;">BİTİŞ</label>
+                <input type="date" name="endDate"
+                       value="@Model.EndDate?.ToString("yyyy-MM-dd")"
+                       class="form-control wt-input" />
+            </div>
+            <div class="col-md-1 d-flex gap-2">
+                <button type="submit" class="wt-btn w-100">
+                    <i class="bi bi-search"></i>
+                </button>
+                <a asp-action="Index" class="wt-btn-outline w-100 text-center">
+                    <i class="bi bi-x"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Tablo -->
+<div class="table-card">
+    <div class="table-header">
+        <span class="table-header-title">Rezervasyon Listesi</span>
+        <div class="d-flex align-items-center gap-3">
+            <span class="total-badge">@Model.TotalCount.ToString("N0") kayıt</span>
+            <a asp-action="Create" class="wt-btn">
+                <i class="bi bi-plus-lg me-1"></i> Yeni Rezervasyon
+            </a>
+        </div>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Müşteri</th>
+                <th>Kamp Alanı</th>
+                <th>Rehber</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Fiyat</th>
+                <th>Durum</th>
+                <th style="text-align:center">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Reservations)
+            {
+                var (bg, fg) = r.Status switch
+                {
+                    "Onaylandı" => ("rgba(52,211,153,0.12)", "#34d399"),
+                    "Tamamlandı" => ("rgba(129,140,248,0.12)", "#818cf8"),
+                    "Beklemede" => ("rgba(251,191,36,0.12)", "#fbbf24"),
+                    "İptal" => ("rgba(248,113,113,0.12)", "#f87171"),
+                    _ => ("rgba(148,163,184,0.12)", "#94a3b8")
+                };
+                <tr>
+                    <td style="color:#475569">@r.Id</td>
+                    <td style="color:#e2e8f0;font-weight:500">@r.CustomerName</td>
+                    <td>@r.CampSiteName</td>
+                    <td>@r.GuideName</td>
+                    <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                    <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                    <td style="color:#34d399;font-weight:600">₺@r.TotalPrice.ToString("N0")</td>
+                    <td>
+                        <span class="status-badge" style="background:@bg;color:@fg">
+                            @r.Status
+                        </span>
+                    </td>
+                    <td style="text-align:center">
+                        <a asp-action="Edit" asp-route-id="@r.Id"
+                           style="color:#818cf8;margin-right:10px;text-decoration:none;">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@r.Id"
+                           style="color:#f87171;text-decoration:none;">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Paging -->
+    <div style="padding:16px 20px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:13px;color:#475569;">
+            Sayfa @Model.CurrentPage / @Model.TotalPages
+            &nbsp;·&nbsp; @Model.TotalCount.ToString("N0") kayıt
+        </span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <!-- İlk -->
+            <a class="page-btn @(Model.CurrentPage == 1 ? "disabled" : "")"
+               asp-action="Index"
+               asp-route-page="1"
+               asp-route-customerName="@Model.CustomerName"
+               asp-route-status="@Model.Status"
+               asp-route-campSiteName="@Model.CampSiteName"
+               asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")"
+               asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                <i class="bi bi-chevron-double-left"></i>
+            </a>
+            <!-- Önceki -->
+            <a class="page-btn @(Model.CurrentPage == 1 ? "disabled" : "")"
+               asp-action="Index"
+               asp-route-page="@(Model.CurrentPage - 1)"
+               asp-route-customerName="@Model.CustomerName"
+               asp-route-status="@Model.Status"
+               asp-route-campSiteName="@Model.CampSiteName"
+               asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")"
+               asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+
+            @{
+                int start = Math.Max(1, Model.CurrentPage - 2);
+                int end = Math.Min(Model.TotalPages, start + 4);
+            }
+            @for (int i = start; i <= end; i++)
+            {
+                <a class="page-btn @(i == Model.CurrentPage ? "active" : "")"
+                   asp-action="Index"
+                   asp-route-page="@i"
+                   asp-route-customerName="@Model.CustomerName"
+                   asp-route-status="@Model.Status"
+                   asp-route-campSiteName="@Model.CampSiteName"
+                   asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")"
+                   asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                    @i
+                </a>
+            }
+
+            <!-- Sonraki -->
+            <a class="page-btn @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")"
+               asp-action="Index"
+               asp-route-page="@(Model.CurrentPage + 1)"
+               asp-route-customerName="@Model.CustomerName"
+               asp-route-status="@Model.Status"
+               asp-route-campSiteName="@Model.CampSiteName"
+               asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")"
+               asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                <i class="bi bi-chevron-right"></i>
+            </a>
+            <!-- Son -->
+            <a class="page-btn @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")"
+               asp-action="Index"
+               asp-route-page="@Model.TotalPages"
+               asp-route-customerName="@Model.CustomerName"
+               asp-route-status="@Model.Status"
+               asp-route-campSiteName="@Model.CampSiteName"
+               asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd")"
+               asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd")">
+                <i class="bi bi-chevron-double-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
