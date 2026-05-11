@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="WildTrail_Dapper/WildTrail_Dapper.csproj" />
   <Project Path="WildTrail_DataGenerator/WildTrail_DataGenerator.csproj" Id="c9853842-603d-4fda-a9da-03daeb999681" />
 </Solution>
